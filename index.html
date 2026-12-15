@@ -221,7 +221,7 @@ footer { padding: 2.5rem 0 4rem; color: var(--muted); font-size: 0.95rem; }
   <div class="wrap">
     <h1>Annika Prins</h1>
     <p class="role">Enterprise account executive selling agentic AI and AI infrastructure to technical and founder buyers.</p>
-    <p class="summary">I took a newly launched agentic AI product from nothing to its first large deals. I build pipeline through research-driven outbound, close engineering leaders, CTOs and CIOs, and work directly with Product and Engineering on getting AI agents into production. Next, I’m moving toward selling AI compute to AI-native teams.</p>
+    <p class="summary">I took a newly launched agentic AI product from nothing, with no acquisition and no existing customer base, to its first six- and seven-figure deals within 11 months. I build pipeline through research-driven outbound, close engineering leaders, CTOs and CIOs, and work directly with Product and Engineering on getting AI agents into production. Next, I’m moving toward selling AI compute to AI-native teams.</p>
   </div>
 </header>
 
@@ -342,7 +342,7 @@ footer { padding: 2.5rem 0 4rem; color: var(--muted); font-size: 0.95rem; }
       org: "Salesforce",
       when: "The current chapter",
       points: [
-        { h: "Pipeline from zero", t: "Built pipeline from nothing for a newly launched agentic AI product through targeted outbound, and closed its initial large deals.", s: ["prospecting", "newlogo", "ai"] },
+        { h: "Pipeline from zero", t: "Built pipeline from nothing for a newly launched agentic AI product, with no acquisition and no existing customer base, and closed its first six- and seven-figure deals within 11 months.", s: ["prospecting", "newlogo", "ai"] },
         { h: "Playbooks and go-to-market", t: "Developed outbound playbooks, competitive positioning and value-based messaging from scratch, creating a repeatable motion for autonomous IT and HR agents.", s: ["build", "prospecting", "ai"] },
         { h: "The Executive Value Framework", t: "Created it to quantify the return on AI and guide build-versus-buy decisions. It was adopted across the entire emerging business unit.", s: ["value", "exec", "ai", "build"] },
         { h: "Pricing and negotiation", t: "Aligned consumption and ROI models with contract pricing in complex negotiations, keeping deal margins healthy.", s: ["pricing", "value"] },
@@ -350,6 +350,9 @@ footer { padding: 2.5rem 0 4rem; color: var(--muted); font-size: 0.95rem; }
       ]
     }
   ];
+
+  /* Newest role first, then back to the start */
+  STOPS.reverse();
 
   var STAGES = {
     land: {
