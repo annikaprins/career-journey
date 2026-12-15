@@ -280,6 +280,29 @@ footer { padding: 2.5rem 0 4rem; color: var(--muted); font-size: 0.95rem; }
   </div>
 </section>
 
+<section aria-labelledby="plan-h">
+  <div class="wrap">
+    <h2 id="plan-h">Example: a targeted pipeline plan for AI infrastructure</h2>
+    <p class="lede">An illustrative plan for selling GPU compute to AI-native companies. Instead of chasing every newly funded startup, I segment accounts by workload, growth signals and likely infrastructure bottleneck. Accounts are described by what they do, not named.</p>
+
+    <h3 class="sub">Three account archetypes</h3>
+    <p class="sublede">Select an archetype to see how I would tailor the approach.</p>
+    <div class="two">
+      <div class="list" id="arch" role="tablist" aria-label="Account archetypes" aria-orientation="vertical"></div>
+      <div class="panel" id="archbody" role="tabpanel" aria-live="polite"></div>
+    </div>
+
+    <h3 class="sub">The first 30-60-90 days</h3>
+    <p class="sublede">From learning the product to converting proofs into commercial deals.</p>
+    <div class="two">
+      <div class="list" id="phases" role="tablist" aria-label="Plan phases" aria-orientation="vertical"></div>
+      <div class="panel" id="phasebody" role="tabpanel" aria-live="polite"></div>
+    </div>
+
+    <p class="takeaway">Lead with the bottleneck the buyer feels, not the price per GPU.</p>
+  </div>
+</section>
+
 <section aria-labelledby="found-h">
   <div class="wrap">
     <h2 id="found-h">Foundations</h2>
@@ -579,10 +602,161 @@ footer { padding: 2.5rem 0 4rem; color: var(--muted); font-size: 0.95rem; }
     });
   }
 
+  /* Example pipeline plan */
+  var ARCH = [
+    {
+      n: "Research-stage model builder",
+      what: "Builds efficient foundation models designed to run across a range of hardware, including edge devices.",
+      driver: "Research velocity and capital efficiency",
+      pains: [
+        "Balancing research experiments against capital efficiency.",
+        "Getting access to different GPU architectures for benchmarking.",
+        "Scaling training and fine-tuning without overcommitting to capacity."
+      ],
+      who: "CTO, head of research, head of distributed training",
+      angle: "“How are you balancing access to different GPU architectures with the economics of running many experiments at once? Are there workloads where more flexible compute could speed up research without long-term commitments?”",
+      motion: "Land with one specific research workload or benchmark, then expand as compute needs grow. Complement existing infrastructure instead of trying to replace it.",
+      metric: "Cost per experiment"
+    },
+    {
+      n: "Real-time generative video company",
+      what: "Builds real-time video generation and interactive world models, alongside its own hardware optimization technology.",
+      driver: "Inference economics and scalability",
+      pains: [
+        "Holding low latency as concurrent users grow.",
+        "Managing GPU utilization when demand swings.",
+        "Protecting gross margins as generation volume scales.",
+        "Securing incremental capacity across hardware providers."
+      ],
+      who: "Head of infrastructure, VP of engineering, CFO",
+      angle: "“As real-time generation scales, how are you thinking about incremental GPU capacity while holding latency targets and cost per generated frame? Could diversifying compute supply handle demand spikes more economically?”",
+      motion: "Run a performance benchmark. Because their infrastructure is already sophisticated, skip generic speed claims and explore how a new option complements their stack.",
+      metric: "Cost per generated frame, plus throughput, latency and utilization"
+    },
+    {
+      n: "Robotics foundation-model lab",
+      what: "A well-funded lab building general-purpose models that let robots perform tasks across different physical environments, using vision, language and action data.",
+      driver: "Large-scale training performance",
+      pains: [
+        "Securing large, tightly interconnected GPU clusters.",
+        "Minimizing communication bottlenecks between GPUs.",
+        "Surviving interruptions during long-running training jobs.",
+        "Scaling reinforcement learning and multimodal training."
+      ],
+      who: "Chief scientist, head of ML infrastructure, VP of engineering",
+      angle: "“As your models and training runs scale up, are cluster availability, interconnect performance or training reliability becoming constraints on your research roadmap?”",
+      motion: "Pursue a strategic capacity agreement, starting with a dedicated training cluster and growing into longer-term commitments.",
+      metric: "Cost per completed training run"
+    }
+  ];
+
+  var PHASES = [
+    {
+      n: "Days 1–30: Learn and map",
+      acts: [
+        "Learn the platform’s capacity options, pricing structure, lead times and differentiators with solutions architects, deal desk and capacity planning.",
+        "Build the named-account map by workload and bottleneck, not by funding news.",
+        "Write a hypothesis for each archetype and test it with the technical team.",
+        "Draft tailored opening angles and have product and solutions review them."
+      ],
+      out: "An account map, a buyer map and reviewed outreach for each archetype."
+    },
+    {
+      n: "Days 31–60: Engage and prove",
+      acts: [
+        "Start outreach that leads with the buyer’s bottleneck instead of GPU price.",
+        "Run discovery, then scope one proof per archetype: a research-workload benchmark, a cost and latency benchmark, and a dedicated training-cluster evaluation.",
+        "Multi-thread each account across the technical lead, infrastructure and finance."
+      ],
+      out: "Active discovery in every archetype, at least one proof scoped, and documented pipeline."
+    },
+    {
+      n: "Days 61–90: Convert and scale",
+      acts: [
+        "Turn proofs into proposals that fit each motion: a small committed workload with a path to grow, a deal tied to benchmark results, or a dedicated cluster that grows into longer commitments.",
+        "Bring deal desk and finance in early on term, capacity, SLAs, delivery timelines and pricing.",
+        "Write mutual plans with dates, and record what each proof taught the team."
+      ],
+      out: "Strategic opportunities in late stages, a short repeatable playbook per archetype, and a forecast I can defend."
+    }
+  ];
+
+  var selArch = 0, selPhase = 0;
+
+  function renderArchList() {
+    var l = $("arch");
+    l.innerHTML = "";
+    ARCH.forEach(function (a, i) {
+      var b = el("button", "pick");
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", i === selArch ? "true" : "false");
+      b.appendChild(el("span", "bar"));
+      b.appendChild(el("span", "name", a.n));
+      b.addEventListener("click", function () { selArch = i; renderArchList(); renderArchBody(); });
+      l.appendChild(b);
+    });
+  }
+  function renderArchBody() {
+    var a = ARCH[selArch], b = $("archbody");
+    b.innerHTML = "";
+    b.appendChild(el("h3", "", a.n));
+    b.appendChild(el("p", "", a.what));
+    var dl = el("dl", "fields");
+    function row(label, content) {
+      var d = el("div");
+      d.appendChild(el("dt", "", label));
+      var dd = el("dd");
+      if (typeof content === "string") dd.textContent = content; else dd.appendChild(content);
+      d.appendChild(dd);
+      dl.appendChild(d);
+    }
+    row("Main driver", a.driver);
+    var ul = el("ul", "outcomes");
+    a.pains.forEach(function (p) { ul.appendChild(el("li", "", p)); });
+    row("Likely pain points", ul);
+    row("Who I would target", a.who);
+    row("How I would open", a.angle);
+    row("Sales motion", a.motion);
+    row("Key metric", a.metric);
+    b.appendChild(dl);
+  }
+
+  function renderPhaseList() {
+    var l = $("phases");
+    l.innerHTML = "";
+    PHASES.forEach(function (p, i) {
+      var b = el("button", "pick");
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", i === selPhase ? "true" : "false");
+      b.appendChild(el("span", "bar"));
+      b.appendChild(el("span", "name", p.n));
+      b.addEventListener("click", function () { selPhase = i; renderPhaseList(); renderPhaseBody(); });
+      l.appendChild(b);
+    });
+  }
+  function renderPhaseBody() {
+    var p = PHASES[selPhase], b = $("phasebody");
+    b.innerHTML = "";
+    b.appendChild(el("h3", "", p.n));
+    var ul = el("ul", "outcomes");
+    p.acts.forEach(function (x) { ul.appendChild(el("li", "", x)); });
+    b.appendChild(ul);
+    var dl = el("dl", "fields");
+    var d = el("div");
+    d.appendChild(el("dt", "", "What it produces"));
+    d.appendChild(el("dd", "", p.out));
+    dl.appendChild(d);
+    b.appendChild(dl);
+  }
+
   renderRoute();
   renderStage();
   renderMoves(); renderMoveBody();
   renderDrivers(); renderChain();
+  renderArchList(); renderArchBody();
+  renderPhaseList(); renderPhaseBody();
 })();
 </script>
 </body>
